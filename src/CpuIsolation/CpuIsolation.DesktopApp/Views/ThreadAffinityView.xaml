@@ -1,0 +1,55 @@
+﻿<UserControl x:Class="CpuIsolation.DesktopApp.Views.ThreadAffinityView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:CpuIsolation.DesktopApp.Views"
+             mc:Ignorable="d"
+             d:DesignHeight="300" d:DesignWidth="300">
+    <UserControl.Resources>
+        <!-- DataTemplate for CPU selection in ComboBox -->
+        <DataTemplate x:Key="CpuSelectionTemplate">
+            <StackPanel Orientation="Horizontal">
+                <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}" Margin="5,0,5,0" />
+                <TextBlock Text="{Binding DisplayText, Mode=OneWay}" VerticalAlignment="Center" Margin="0,0,0,2" />
+            </StackPanel>
+        </DataTemplate>
+
+        <!-- DataTemplate for AffinityThread -->
+        <DataTemplate x:Key="AffinityThreadTemplate">
+            <StackPanel Orientation="Horizontal" Margin="0,10,0,5">
+                <TextBlock Text="{Binding DisplayText, Mode=OneWay}" Width="80" Margin="5,10,0,0" />
+                <Grid Width="150" Margin="5,0,0,0">
+                    <ComboBox IsEditable="False"
+                              IsReadOnly="True"
+                              IsTextSearchEnabled="False"
+                              HorizontalContentAlignment="Stretch"
+                              SelectionChanged="Selector_OnSelectionChanged"
+                              ItemsSource="{Binding AffinityCpus}"
+                              ItemTemplate="{StaticResource CpuSelectionTemplate}" />
+
+                    <!-- Display text (always visible). Doesn't intercept clicks. -->
+                    <TextBlock Text="{Binding AffinityText, Mode=OneWay}"
+                               Margin="6,0,28,0"
+                               VerticalAlignment="Center"
+                               IsHitTestVisible="False"
+                               TextTrimming="CharacterEllipsis" />
+                </Grid>
+
+                <Button Content="Start" Command="{Binding StartCommand}" Margin="5,0,0,0" />
+                <Button Content="Stop" Command="{Binding StopCommand}" Margin="5,0,0,0" />
+                <Button Content="Remove" Command="{Binding RemoveCommand}" Margin="5,0,0,0" />
+                <TextBlock Text="{Binding DisplayLatency, Mode=OneWay}" Width="150" Margin="5,10,0,0" />
+                <TextBlock Text="{Binding CurrentAffinityText, Mode=OneWay}" ToolTip="Thread Affinity of Running Thread" Width="100" Margin="5,10,0,0" />
+
+            </StackPanel>
+        </DataTemplate>
+
+    </UserControl.Resources>
+    <DockPanel LastChildFill="True">
+        <Button DockPanel.Dock="Top" Content="Add" Command="{Binding AddThreadCommand}" />
+        <ItemsControl ItemsSource="{Binding AffinityThreads}"
+                      ItemTemplate="{StaticResource AffinityThreadTemplate}">
+        </ItemsControl>
+    </DockPanel>
+</UserControl>

@@ -2,8 +2,8 @@
 
 public class ReservedCpuSetsHelper
 {
-    private readonly int _cpuCount;
     private readonly IReservedCpuSetsStore _store;
+    public int CpuCount { get; }
 
     public ReservedCpuSetsHelper(int cpuCount, IReservedCpuSetsStore reservedCpuSetsRegistryStore)
     {
@@ -18,7 +18,7 @@ public class ReservedCpuSetsHelper
                 "This method is only supported on Windows 10 version 19044 and later.");
         }
 
-        _cpuCount = cpuCount;
+        CpuCount = cpuCount;
         _store = reservedCpuSetsRegistryStore;
     }
 
@@ -50,7 +50,7 @@ public class ReservedCpuSetsHelper
 
         var affinity = BitConverter.ToUInt64(bytes, 0);
         var reservedCpus = new List<int>();
-        for (int i = 0; i < _cpuCount; i++)
+        for (int i = 0; i < CpuCount; i++)
         {
             if ((affinity & (1UL << i)) != 0)
             {

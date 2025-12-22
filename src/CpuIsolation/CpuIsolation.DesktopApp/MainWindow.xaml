@@ -1,0 +1,23 @@
+﻿<Window x:Class="CpuIsolation.DesktopApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CpuIsolation.DesktopApp"
+        xmlns:views="clr-namespace:CpuIsolation.DesktopApp.Views"
+        mc:Ignorable="d"
+        Title="{x:Static local:Constants.AppTitle}"
+        Height="500" Width="800">
+    <TabControl>
+        <TabItem Header="Affinity Threads">
+            <DockPanel Margin="10" LastChildFill="True">
+                <views:ThreadAffinityView />
+            </DockPanel>
+        </TabItem>
+        <TabItem Header="CPU Isolation">
+            <DockPanel Margin="10" LastChildFill="True">
+                <views:ReserveCpuView />
+            </DockPanel>
+        </TabItem>
+    </TabControl>
+</Window>

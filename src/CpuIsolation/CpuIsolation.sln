@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CpuIsolation.Console", "Cpu
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CpuIsolation.Core.Tests", "CpuIsolation.Core.Tests\CpuIsolation.Core.Tests.csproj", "{51A5A20B-07F7-48CC-AE56-C30F6E0930D1}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CpuIsolation.DesktopApp", "CpuIsolation.DesktopApp\CpuIsolation.DesktopApp.csproj", "{A89D92B9-B43F-46F3-BCC6-6B04E4E5FD95}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -30,5 +32,9 @@ Global
 		{51A5A20B-07F7-48CC-AE56-C30F6E0930D1}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{51A5A20B-07F7-48CC-AE56-C30F6E0930D1}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{51A5A20B-07F7-48CC-AE56-C30F6E0930D1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A89D92B9-B43F-46F3-BCC6-6B04E4E5FD95}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A89D92B9-B43F-46F3-BCC6-6B04E4E5FD95}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A89D92B9-B43F-46F3-BCC6-6B04E4E5FD95}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A89D92B9-B43F-46F3-BCC6-6B04E4E5FD95}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

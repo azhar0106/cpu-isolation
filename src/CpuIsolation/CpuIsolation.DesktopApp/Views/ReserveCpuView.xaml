@@ -1,0 +1,41 @@
+﻿<UserControl x:Class="CpuIsolation.DesktopApp.Views.ReserveCpuView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:CpuIsolation.DesktopApp"
+             mc:Ignorable="d"
+             d:DesignHeight="300" d:DesignWidth="300">
+    <UserControl.Resources>
+        <DataTemplate x:Key="CpuStateTemplate">
+            <StackPanel Orientation="Horizontal" Margin="0,5,20,5">
+                <CheckBox IsChecked="{Binding NewReserved}" Margin="5,0,5,0" />
+                <TextBlock Text="{Binding DisplayText}" VerticalAlignment="Center" Margin="0,0,0,2" />
+            </StackPanel>
+        </DataTemplate>
+    </UserControl.Resources>
+    <DockPanel LastChildFill="True" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+        <TextBlock DockPanel.Dock="Top" Text="Select CPUs to Isolate" />
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
+            <Button Content="Apply" Command="{Binding Apply}" Width="80" Margin="5" />
+            <Button Content="Refresh" Command="{Binding Refresh}" Width="80" Margin="5" />
+            <Button Content="Restart as Admin" Command="{Binding RestartCommand}" Width="170" Margin="5" />
+        </StackPanel>
+
+        <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                      VerticalScrollBarVisibility="Disabled"
+                      HorizontalAlignment="Left">
+            <ItemsControl ItemsSource="{Binding CpuStates}"
+                          ItemTemplate="{StaticResource CpuStateTemplate}"
+                          HorizontalAlignment="Left"
+                          HorizontalContentAlignment="Left">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Vertical" HorizontalAlignment="Stretch"
+                                   ScrollViewer.HorizontalScrollBarVisibility="Auto" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+            </ItemsControl>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>
