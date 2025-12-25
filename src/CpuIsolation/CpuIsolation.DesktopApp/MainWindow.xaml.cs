@@ -9,7 +9,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-using CpuIsolation.DesktopApp.Helpers;
+using CpuIsolation.Core;
 
 namespace CpuIsolation.DesktopApp;
 

@@ -1,6 +1,4 @@
-﻿using System.Security.Principal;
-
-using CpuIsolation.Core;
+﻿using CpuIsolation.Console.Flows;
 
 if (!OperatingSystem.IsWindows())
 {
@@ -8,105 +6,44 @@ if (!OperatingSystem.IsWindows())
     return;
 }
 
-if (!new WindowsPrincipal(WindowsIdentity.GetCurrent()).IsInRole(WindowsBuiltInRole.Administrator))
+Console.WriteLine("CPU Isolation Console Application");
+while (true)
 {
-    Console.WriteLine("This application must be run as an administrator.");
-    return;
-}
+    Console.WriteLine("1. Manage Reserved CPU Sets");
+    Console.WriteLine("2. Manage Thread Affinity");
+    Console.WriteLine("3. Busy Wait Loop");
+    Console.WriteLine("4. Probe CPU");
+    Console.WriteLine("x. Exit");
+    Console.Write("Select an option: ");
 
-var cpuCount = Environment.ProcessorCount;
-var store = new ReservedCpuSetsRegistryStore();
-var helper = new ReservedCpuSetsHelper(cpuCount, store);
-
-int[]? ParseCpuIndices(string? input)
-{
-    if (input is null || string.IsNullOrWhiteSpace(input))
+    var userInput = Console.ReadLine();
+    if (userInput is null || string.IsNullOrWhiteSpace(userInput))
     {
-        return null;
-    }
-
-    return input.Split(',')
-        .Select(s => int.Parse(s.Trim()))
-        .Where(i => i >= 0 && i < cpuCount)
-        .ToArray();
-}
-
-var currentReservedCpus = helper.GetReservedCpuSets();
-Console.WriteLine("Current Reserved CPUs: " +
-                  (currentReservedCpus is null ? "None" : string.Join(", ", currentReservedCpus)));
-
-Console.WriteLine("Enter CPU indices to reserve (comma-separated), or x to clear reservation:");
-var input = Console.ReadLine();
-
-if (input is not null && !string.IsNullOrWhiteSpace(input))
-{
-    if (input.Trim().Equals("x", StringComparison.OrdinalIgnoreCase))
-    {
-        helper.SetReservedCpuSets(null);
-        Console.WriteLine("Cleared reserved CPUs.");
-    }
-    else
-    {
-        var cpuIndices = ParseCpuIndices(input);
-        if (cpuIndices is not null && cpuIndices.Length > 0)
-        {
-            helper.SetReservedCpuSets(cpuIndices);
-            Console.WriteLine("Reserved CPUs: " + string.Join(", ", cpuIndices));
-        }
-        else
-        {
-            Console.WriteLine("No valid CPU indices provided.");
-        }
-    }
-}
-
-// Current Thread Affinity
-var threadHelper = new ThreadAffinityHelper(cpuCount);
-var currentThreadCpus = threadHelper.GetAffinityOfCurrentThread();
-Console.WriteLine("Current Thread CPUs: " +
-                  (currentThreadCpus is null ? "None" : string.Join(", ", currentThreadCpus)));
-
-// Set Thread Affinity
-Console.WriteLine("Enter CPU indices to set for current thread (comma-separated):");
-var threadInput = Console.ReadLine();
-var threadCpuIndices = ParseCpuIndices(threadInput);
-if (threadCpuIndices is not null && threadCpuIndices.Length > 0)
-{
-    threadHelper.SetAffinityOfCurrentThread(threadCpuIndices);
-
-    var updatedThreadCpus = threadHelper.GetAffinityOfCurrentThread();
-    Console.WriteLine("Current thread CPUs: " +
-                      (updatedThreadCpus is null ? "None" : string.Join(", ", updatedThreadCpus)));
-}
-else
-{
-    Console.WriteLine("No valid CPU indices provided for thread.");
-}
-
-// Busy Wait Loop
-// input number of seconds to busy wait
-// no input skips busy wait
-do
-{
-    Console.WriteLine("Enter seconds to busy wait (or nothing to stop):");
-    var busyWaitInput = Console.ReadLine();
-    if (busyWaitInput is null || string.IsNullOrWhiteSpace(busyWaitInput))
-    {
-        break;
-    }
-
-    if (!int.TryParse(busyWaitInput, out int busyWaitSeconds) || busyWaitSeconds <= 0)
-    {
-        Console.WriteLine("Invalid input. Please enter a positive integer.");
+        Console.WriteLine("Please select a valid option.");
         continue;
     }
 
-    Console.WriteLine($"Busy waiting for {busyWaitSeconds} seconds...");
-    var sw = System.Diagnostics.Stopwatch.StartNew();
-    while (sw.ElapsedMilliseconds < busyWaitSeconds * 1000)
-    {
-        // Busy wait
-    }
+    userInput = userInput.Trim();
 
-    sw.Stop();
-} while (true);
+    if (userInput.Equals("1", StringComparison.OrdinalIgnoreCase))
+    {
+        ReservedCpuFlow.Run();
+    }
+    else if (userInput.Equals("2", StringComparison.OrdinalIgnoreCase))
+    {
+        ThreadAffinityFlow.Run();
+    }
+    else if (userInput.Equals("3", StringComparison.OrdinalIgnoreCase))
+    {
+        BusyWaitFlow.Run();
+    }
+    else if (userInput.Equals("4", StringComparison.OrdinalIgnoreCase))
+    {
+        ProbeCpuFlow.Run();
+    }
+    else if (userInput.Equals("x", StringComparison.OrdinalIgnoreCase))
+    {
+        Console.WriteLine("Exiting...");
+        break;
+    }
+}

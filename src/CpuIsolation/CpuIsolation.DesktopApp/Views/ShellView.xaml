@@ -13,7 +13,7 @@
                 Visibility="{Binding ShowRestartAsAdmin, Converter={StaticResource BoolToVisibility}}" />
         <Separator DockPanel.Dock="Bottom" BorderThickness="5"
                    Visibility="{Binding ShowRestartAsAdmin, Converter={StaticResource BoolToVisibility}}" />
-        <TabControl>
+        <TabControl Margin="10">
             <TabItem Header="CPU Isolation">
                 <DockPanel Margin="10" LastChildFill="True">
                     <views:ReserveCpuView />
@@ -24,7 +24,11 @@
                     <views:ThreadAffinityView />
                 </DockPanel>
             </TabItem>
-
+            <TabItem Header="Probe CPU">
+                <DockPanel Margin="10" LastChildFill="True">
+                    <views:CpuProbeView />
+                </DockPanel>
+            </TabItem>
         </TabControl>
     </DockPanel>
 </UserControl>
