@@ -18,8 +18,8 @@
         <!-- DataTemplate for AffinityThread -->
         <DataTemplate x:Key="AffinityThreadTemplate">
             <StackPanel Orientation="Horizontal" Margin="0,10,0,5">
-                <TextBlock Text="{Binding DisplayText, Mode=OneWay}" Width="80" Margin="5,10,0,0" />
-                <Grid Width="150" Margin="5,0,0,0">
+                <TextBlock Text="{Binding DisplayText, Mode=OneWay}" Width="65" Margin="5,10,0,0" />
+                <Grid Width="130" Margin="5,0,0,0">
                     <ComboBox IsEditable="False"
                               IsReadOnly="True"
                               IsTextSearchEnabled="False"
@@ -40,7 +40,8 @@
                 <Button Content="Stop" Command="{Binding StopCommand}" Margin="5,0,0,0" />
                 <Button Content="Remove" Command="{Binding RemoveCommand}" Margin="5,0,0,0" />
                 <TextBlock Text="{Binding DisplayLatency, Mode=OneWay}" Width="150" Margin="5,10,0,0" />
-                <TextBlock Text="{Binding CurrentAffinityText, Mode=OneWay}" ToolTip="Thread Affinity of Running Thread" Width="100" Margin="5,10,0,0" />
+                <TextBlock Text="{Binding CurrentAffinityText, Mode=OneWay}"
+                           ToolTip="Thread Affinity of Running Thread" Width="100" Margin="5,10,0,0" />
 
             </StackPanel>
         </DataTemplate>
@@ -48,8 +49,12 @@
     </UserControl.Resources>
     <DockPanel LastChildFill="True">
         <Button DockPanel.Dock="Top" Content="Add" Command="{Binding AddThreadCommand}" />
-        <ItemsControl ItemsSource="{Binding AffinityThreads}"
-                      ItemTemplate="{StaticResource AffinityThreadTemplate}">
-        </ItemsControl>
+        <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalAlignment="Stretch">
+            <ItemsControl ItemsSource="{Binding AffinityThreads}"
+                          ItemTemplate="{StaticResource AffinityThreadTemplate}">
+            </ItemsControl>
+        </ScrollViewer>
     </DockPanel>
 </UserControl>

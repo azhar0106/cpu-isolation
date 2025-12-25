@@ -90,12 +90,4 @@ public partial class ReserveCpuViewModel : ObservableObject
                 okMessage);
         }
     }
-
-    [RelayCommand(CanExecute = nameof(ShouldRestart))]
-    private void Restart()
-    {
-        AdminHelper.RestartAsAdministrator();
-    }
-
-    private bool ShouldRestart() => !_helper.IsAdministrator;
 }

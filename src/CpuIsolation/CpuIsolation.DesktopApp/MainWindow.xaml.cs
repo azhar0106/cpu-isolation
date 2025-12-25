@@ -9,6 +9,8 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
+using CpuIsolation.DesktopApp.Helpers;
+
 namespace CpuIsolation.DesktopApp;
 
 /// <summary>
@@ -18,6 +20,14 @@ public partial class MainWindow : Window
 {
     public MainWindow()
     {
+        var title = Constants.AppTitle;
+        if (AdminHelper.IsRunningAsAdministrator())
+        {
+            title += " (Administrator)";
+        }
+
+        Title = title;
+
         InitializeComponent();
     }
 }

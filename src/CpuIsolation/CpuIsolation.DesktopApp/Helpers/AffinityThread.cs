@@ -1,5 +1,6 @@
 ﻿using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 using System.Windows;
 
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -18,7 +19,7 @@ public partial class AffinityThread : ObservableObject
     private Thread? _thread;
     private volatile bool _stop;
     private double _latency;
-    private readonly double _decayFactor = 0.999999;
+    private readonly double _decayFactor = 0.99999;
 
     public int ThreadIndex { get; }
     public string DisplayText { get; }
@@ -107,7 +108,7 @@ public partial class AffinityThread : ObservableObject
     {
         var latency = _latency;
         var latencyNanoSec = latency / Stopwatch.Frequency * 1_000_000_000;
-        DisplayLatency = $"{latencyNanoSec:000,000,000,000.00} ns";
+        DisplayLatency = $"{latencyNanoSec.ToString("000,000,000,000.00", CultureInfo.InvariantCulture)} ns";
 
         OnPropertyChanged(nameof(DisplayLatency));
     }

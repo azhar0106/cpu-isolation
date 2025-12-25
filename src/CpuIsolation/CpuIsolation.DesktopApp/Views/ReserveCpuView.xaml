@@ -19,12 +19,11 @@
         <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
             <Button Content="Apply" Command="{Binding Apply}" Width="80" Margin="5" />
             <Button Content="Refresh" Command="{Binding Refresh}" Width="80" Margin="5" />
-            <Button Content="Restart as Admin" Command="{Binding RestartCommand}" Width="170" Margin="5" />
         </StackPanel>
 
         <ScrollViewer HorizontalScrollBarVisibility="Auto"
                       VerticalScrollBarVisibility="Disabled"
-                      HorizontalAlignment="Left">
+                      HorizontalAlignment="Stretch">
             <ItemsControl ItemsSource="{Binding CpuStates}"
                           ItemTemplate="{StaticResource CpuStateTemplate}"
                           HorizontalAlignment="Left"

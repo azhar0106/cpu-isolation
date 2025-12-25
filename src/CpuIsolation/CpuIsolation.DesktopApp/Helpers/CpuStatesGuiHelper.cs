@@ -6,15 +6,11 @@ public class CpuStatesGuiHelper
 {
     private readonly ReservedCpuSetsHelper _helper;
 
-    public bool IsAdministrator { get; set; }
-
     public CpuStatesGuiHelper()
     {
         var cpuCount = Environment.ProcessorCount;
         var store = new ReservedCpuSetsRegistryStore();
         _helper = new ReservedCpuSetsHelper(cpuCount, store);
-
-        IsAdministrator = AdminHelper.IsRunningAsAdministrator();
     }
 
     public List<CpuState> GetCpuStates()

@@ -6,18 +6,7 @@
         xmlns:local="clr-namespace:CpuIsolation.DesktopApp"
         xmlns:views="clr-namespace:CpuIsolation.DesktopApp.Views"
         mc:Ignorable="d"
-        Title="{x:Static local:Constants.AppTitle}"
-        Height="500" Width="800">
-    <TabControl>
-        <TabItem Header="Affinity Threads">
-            <DockPanel Margin="10" LastChildFill="True">
-                <views:ThreadAffinityView />
-            </DockPanel>
-        </TabItem>
-        <TabItem Header="CPU Isolation">
-            <DockPanel Margin="10" LastChildFill="True">
-                <views:ReserveCpuView />
-            </DockPanel>
-        </TabItem>
-    </TabControl>
+        Height="600" Width="800"
+        MinHeight="500" MinWidth="600">
+    <views:ShellView />
 </Window>
