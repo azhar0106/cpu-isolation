@@ -16,34 +16,41 @@ while (true)
     Console.WriteLine("x. Exit");
     Console.Write("Select an option: ");
 
-    var userInput = Console.ReadLine();
-    if (userInput is null || string.IsNullOrWhiteSpace(userInput))
+    try
     {
-        Console.WriteLine("Please select a valid option.");
-        continue;
-    }
+        var userInput = Console.ReadLine();
+        if (userInput is null || string.IsNullOrWhiteSpace(userInput))
+        {
+            Console.WriteLine("Please select a valid option.");
+            continue;
+        }
 
-    userInput = userInput.Trim();
+        userInput = userInput.Trim();
 
-    if (userInput.Equals("1", StringComparison.OrdinalIgnoreCase))
-    {
-        ReservedCpuFlow.Run();
+        if (userInput.Equals("1", StringComparison.OrdinalIgnoreCase))
+        {
+            ReservedCpuFlow.Run();
+        }
+        else if (userInput.Equals("2", StringComparison.OrdinalIgnoreCase))
+        {
+            ThreadAffinityFlow.Run();
+        }
+        else if (userInput.Equals("3", StringComparison.OrdinalIgnoreCase))
+        {
+            BusyWaitFlow.Run();
+        }
+        else if (userInput.Equals("4", StringComparison.OrdinalIgnoreCase))
+        {
+            await ProbeCpuFlow.Run();
+        }
+        else if (userInput.Equals("x", StringComparison.OrdinalIgnoreCase))
+        {
+            Console.WriteLine("Exiting...");
+            break;
+        }
     }
-    else if (userInput.Equals("2", StringComparison.OrdinalIgnoreCase))
+    catch (Exception ex)
     {
-        ThreadAffinityFlow.Run();
-    }
-    else if (userInput.Equals("3", StringComparison.OrdinalIgnoreCase))
-    {
-        BusyWaitFlow.Run();
-    }
-    else if (userInput.Equals("4", StringComparison.OrdinalIgnoreCase))
-    {
-        ProbeCpuFlow.Run();
-    }
-    else if (userInput.Equals("x", StringComparison.OrdinalIgnoreCase))
-    {
-        Console.WriteLine("Exiting...");
-        break;
+        Console.WriteLine($"An error occurred: {ex.Message}");
     }
 }

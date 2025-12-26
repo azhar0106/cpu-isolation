@@ -9,22 +9,27 @@ public static class CpuProbe
 {
     private record struct Data(int Cpu, int ProcessId);
 
-    public static List<int> GetProcessesOnCpu(int cpu, TimeSpan duration)
+    public static async Task<List<int>> GetProcessesOnCpu(int cpu, TimeSpan duration)
     {
+        if (!AdminHelper.IsRunningAsAdministrator())
+        {
+            throw new InvalidOperationException("CpuProbe requires administrator privileges to run.");
+        }
+
         var cpuContextSwitchData = new List<Data>();
         var threadStartData = new List<Data>();
 
         using var session = new TraceEventSession("CpuTraceSession");
-        var tracerThread = new Thread(() =>
+        var tracerTask = Task.Run(async () =>
         {
             // ReSharper disable once AccessToDisposedClosure
-            StartTracing(session, cpuContextSwitchData, threadStartData);
-        }) { IsBackground = true };
-        tracerThread.Start();
+            await StartTracing(session, cpuContextSwitchData, threadStartData);
+        });
+        var timeoutTask = Task.Delay(duration);
 
-        Thread.Sleep(duration);
+        await Task.WhenAny(tracerTask, timeoutTask);
         session.Stop();
-        tracerThread.Join();
+        await tracerTask;
 
         var processIds = cpuContextSwitchData.Concat(threadStartData)
             .Where(d => d.Cpu == cpu)
@@ -35,7 +40,7 @@ public static class CpuProbe
         return processIds;
     }
 
-    private static void StartTracing(TraceEventSession session,
+    private static async Task StartTracing(TraceEventSession session,
         List<Data> cpuContextSwitchData, List<Data> threadStartData)
     {
         session.EnableKernelProvider(KernelTraceEventParser.Keywords.ContextSwitch);
@@ -60,6 +65,8 @@ public static class CpuProbe
         };
 
         session.Source.Process();
+
+        await Task.CompletedTask;
     }
 
     public static List<ProcessDetail> GetProcessInfo(List<int> processIds)

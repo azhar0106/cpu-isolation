@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
 using CpuIsolation.Core;
+using CpuIsolation.DesktopApp.Dialogs;
 using CpuIsolation.DesktopApp.Helpers;
 
 namespace CpuIsolation.DesktopApp.Views;
@@ -65,17 +66,20 @@ public partial class CpuProbeViewModel : ObservableObject
         try
         {
             List<ProcessDetail>? processNames = null;
-            await Task.Run(() =>
+            await Task.Run(async () =>
             {
-                var processes = CpuProbe.GetProcessesOnCpu(SelectedCpuItem!.CpuIndex, _duration);
+                var processes = await CpuProbe.GetProcessesOnCpu(SelectedCpuItem!.CpuIndex, _duration);
                 processNames = CpuProbe.GetProcessInfo(processes);
             });
 
             ProcessDetails = new ObservableCollection<ProcessDetail>(processNames!);
         }
-        catch
+        catch (Exception ex)
         {
-            // Ignore errors
+            Dialog.ShowError(MainWindow.Instance,
+                "CPU Probe Error",
+                $"An error occurred while probing CPU {SelectedCpuItem!.CpuIndex}:\n{ex.Message}",
+                ex);
         }
 
         IsNotProbing = true;

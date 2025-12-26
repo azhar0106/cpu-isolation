@@ -20,6 +20,8 @@ public partial class MainWindow : Window
 {
     public MainWindow()
     {
+        Instance = this;
+
         var title = Constants.AppTitle;
         if (AdminHelper.IsRunningAsAdministrator())
         {
@@ -30,4 +32,6 @@ public partial class MainWindow : Window
 
         InitializeComponent();
     }
+
+    public static MainWindow Instance { get; private set; } = null!;
 }

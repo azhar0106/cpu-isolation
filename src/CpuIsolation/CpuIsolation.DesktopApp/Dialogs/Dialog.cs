@@ -34,7 +34,7 @@ public static class Dialog
         return dlg.Result;
     }
 
-    public static void ShowInfo(Window? owner, string title, string message, string okText = "OK")
+    public static void ShowInfo(Window owner, string title, string message, string okText = "OK")
     {
         _ = Show(owner, title, message, okText, secondaryButtonText: null);
     }
@@ -46,14 +46,14 @@ public static class Dialog
         return result == DialogResultKind.Primary;
     }
 
-    public static void ShowError(Window? owner, string title, string message, Exception ex, string okText = "OK")
+    public static void ShowError(Window owner, string title, string message, Exception ex, string okText = "OK")
     {
         var details = FormatException(ex);
         _ = ShowWithDetails(owner, title, message, details, okText, secondaryButtonText: null);
     }
 
     private static DialogResultKind ShowWithDetails(
-        Window? owner,
+        Window owner,
         string title,
         string message,
         string? details,
@@ -69,11 +69,10 @@ public static class Dialog
 
         var dlg = new DialogWindow(title, message, details, primaryButtonText, secondaryButtonText)
         {
-            Owner = owner,
-            WindowStartupLocation = owner != null ? WindowStartupLocation.CenterOwner : WindowStartupLocation.CenterScreen
+            Owner = owner, WindowStartupLocation = WindowStartupLocation.CenterOwner
         };
 
-        owner?.Activate();
+        owner.Activate();
 
         dlg.ShowDialog();
         return dlg.Result;

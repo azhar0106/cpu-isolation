@@ -19,7 +19,7 @@ public partial class ShellViewModel : ObservableObject
     {
         if (!AdminHelper.RestartAsAdministrator())
         {
-            Dialog.ShowInfo(Application.Current.MainWindow,
+            Dialog.ShowInfo(MainWindow.Instance,
                 "Could not Restart as Administrator",
                 "The application will continue without administrator privileges. " +
                 "Some features may not work correctly.");

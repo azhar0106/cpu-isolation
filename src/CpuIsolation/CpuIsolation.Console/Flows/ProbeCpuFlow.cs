@@ -4,7 +4,7 @@ namespace CpuIsolation.Console.Flows;
 
 public static class ProbeCpuFlow
 {
-    public static void Run()
+    public static async Task Run()
     {
         System.Console.Write("Enter CPU to Probe: ");
         var cpuInput = System.Console.ReadLine();
@@ -24,7 +24,7 @@ public static class ProbeCpuFlow
             return;
         }
 
-        var processes = CpuProbe.GetProcessesOnCpu(cpu, TimeSpan.FromMilliseconds(durationMs));
+        var processes = await CpuProbe.GetProcessesOnCpu(cpu, TimeSpan.FromMilliseconds(durationMs));
         var processDetails = CpuProbe.GetProcessInfo(processes);
         System.Console.WriteLine($"Processes on CPU {cpu:D2} during {durationMs} ms:");
         foreach (var process in processDetails)

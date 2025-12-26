@@ -68,7 +68,7 @@ public partial class ReserveCpuViewModel : ObservableObject
         }
         catch (SecurityException ex)
         {
-            Dialog.ShowError(Application.Current?.MainWindow,
+            Dialog.ShowError(MainWindow.Instance!,
                 title,
                 securityErrorMessage,
                 ex);
@@ -76,7 +76,7 @@ public partial class ReserveCpuViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            Dialog.ShowError(Application.Current?.MainWindow,
+            Dialog.ShowError(MainWindow.Instance!,
                 title,
                 errorMessage,
                 ex);
@@ -85,7 +85,7 @@ public partial class ReserveCpuViewModel : ObservableObject
 
         if (okMessage is not null)
         {
-            Dialog.ShowInfo(Application.Current?.MainWindow,
+            Dialog.ShowInfo(MainWindow.Instance!,
                 title,
                 okMessage);
         }
