@@ -1,0 +1,88 @@
+<UserControl x:Class="CpuIsolation.DesktopApp.Views.CpuTopologyView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="clr-namespace:CpuIsolation.DesktopApp.Views">
+    <UserControl.Resources>
+        <ItemsPanelTemplate x:Key="Wrap">
+            <views:TopologyPanel />
+        </ItemsPanelTemplate>
+        <DataTemplate DataType="{x:Type views:TopologyItem}">
+            <Border x:Name="Frame" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                    BorderThickness="2" CornerRadius="6" Padding="{x:Static views:TopologyPanel.FramePadding}"
+                    HorizontalAlignment="Stretch" VerticalAlignment="Top"
+                    MouseEnter="EnterItem" MouseLeave="LeaveItem" MouseLeftButtonDown="PinItem">
+                <StackPanel>
+                    <TextBlock x:Name="Title" Text="{Binding Label}" Foreground="{DynamicResource TextFillColorPrimaryBrush}" FontWeight="SemiBold"
+                               MinHeight="{Binding HeaderHeight}" VerticalAlignment="Center" TextWrapping="NoWrap" />
+                    <ItemsControl ItemsSource="{Binding Children}" ItemsPanel="{StaticResource Wrap}" />
+                </StackPanel>
+            </Border>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Layer}" Value="L3">
+                    <Setter TargetName="Frame" Property="Background" Value="{DynamicResource SystemFillColorCautionBackgroundBrush}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Layer}" Value="L2">
+                    <Setter TargetName="Frame" Property="Background" Value="{DynamicResource SystemFillColorSuccessBackgroundBrush}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Layer}" Value="L1">
+                    <Setter TargetName="Frame" Property="Background" Value="{DynamicResource SystemFillColorCriticalBackgroundBrush}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Layer}" Value="Tile">
+                    <Setter TargetName="Frame" Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+                </DataTrigger>
+
+                <DataTrigger Binding="{Binding Highlighted}" Value="True">
+                    <Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+                </DataTrigger>
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding IsTile}" Value="True" />
+                        <Condition Binding="{Binding IsMouseOver, ElementName=Frame}" Value="True" />
+                    </MultiDataTrigger.Conditions>
+                    <Setter TargetName="Frame" Property="Background" Value="{DynamicResource AccentFillColorSecondaryBrush}" />
+                    <Setter TargetName="Title" Property="Foreground" Value="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+                </MultiDataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+    </UserControl.Resources>
+    <DockPanel Margin="10">
+        <DockPanel DockPanel.Dock="Top" Margin="4">
+            <Button DockPanel.Dock="Right" Content="Refresh" Padding="14,4" Command="{Binding RefreshCommand}" />
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="6,0">
+                <Button x:Name="ZoomOut" Content="−" ToolTip="Zoom out" AutomationProperties.Name="Zoom out" Click="DecreaseZoom"/>
+                <TextBlock x:Name="Percentage" Text="100%" Width="52" TextAlignment="Center" VerticalAlignment="Center"/>
+                <Button x:Name="ZoomIn" Content="+" ToolTip="Zoom in" AutomationProperties.Name="Zoom in" Click="IncreaseZoom"/>
+                <Button x:Name="ResetZoomButton" Content="Reset" Margin="6,0,0,0" ToolTip="Reset zoom to 100%" Click="ResetZoom"/>
+            </StackPanel>
+            <TextBlock Text="{Binding Summary}" TextWrapping="Wrap" FontWeight="SemiBold" />
+        </DockPanel>
+        <ProgressBar DockPanel.Dock="Top" Height="3" IsIndeterminate="True"
+                     Visibility="{Binding RefreshCommand.IsRunning, Converter={StaticResource BoolToVisibility}}" />
+        <TextBlock DockPanel.Dock="Top" Text="{Binding Error}" TextWrapping="Wrap" Foreground="{DynamicResource SystemFillColorCriticalBrush}"/>
+        <Popup x:Name="Info" Placement="Bottom" AllowsTransparency="True" PreviewKeyDown="DismissKey">
+            <Border x:Name="PanelRoot" Width="420" Padding="12" CornerRadius="8"
+                    Background="{DynamicResource SolidBackgroundFillColorBaseBrush}"
+                    BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" BorderThickness="1"
+                    MouseEnter="EnterPopup" MouseLeave="LeaveItem">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                        <Button DockPanel.Dock="Right" Content="×" AutomationProperties.Name="Close" Click="CloseClick"/>
+                        <Button x:Name="CopyButton" DockPanel.Dock="Right" Margin="6,0" Content="Copy" Click="CopyClick"/>
+                        <TextBlock x:Name="Heading" FontWeight="SemiBold" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                    </DockPanel>
+                    <TextBox x:Name="Details" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
+                </DockPanel>
+            </Border>
+        </Popup>
+        <ScrollViewer x:Name="Viewport" ScrollChanged="ViewportChanged" PreviewMouseWheel="ZoomWheel" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+            <ItemsControl x:Name="Diagram" ItemsSource="{Binding Sockets}" ItemsPanel="{StaticResource Wrap}" />
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>
+
+
+
+
+
+
